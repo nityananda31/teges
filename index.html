@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-base" content=".">
+  <title>ANONIM — Live Wall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="stage-bg page-index">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <main class="hud-wrapper">
+    <section class="hud-stage" aria-live="polite" aria-label="Layar pesan utama">
+      <!-- Outer & inner glowing futuristic HUD frame -->
+      <svg class="hud-svg" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hudLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="50%" stop-color="#f2f6ff" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+          </linearGradient>
+        </defs>
+
+        <!-- Main outer thick chamfered frame with side mid-notches -->
+        <polygon
+          points="158,18 1042,18 1118,96 1178,274 1152,296 1152,324 1178,346 1118,524 1042,602 158,602 82,524 22,346 48,324 48,296 22,274 82,96"
+          fill="rgba(3, 4, 8, 0.28)"
+          stroke="url(#hudLineGrad)"
+          stroke-width="6"
+          stroke-linejoin="miter"
+        />
+
+        <!-- Outer parallel diagonal rail lines -->
+        <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="square" opacity="0.88">
+          <line x1="88" y1="82" x2="148" y2="20" stroke-dasharray="14 8" />
+          <line x1="1052" y1="20" x2="1112" y2="82" stroke-dasharray="14 8" />
+          <line x1="88" y1="538" x2="148" y2="600" stroke-dasharray="14 8" />
+          <line x1="1052" y1="600" x2="1112" y2="538" stroke-dasharray="14 8" />
+        </g>
+
+        <!-- Secondary inner diagonal rail ticks along upper & lower sides -->
+        <g stroke="#ffffff" stroke-width="2.2" opacity="0.72">
+          <polyline points="104,104 42,276" fill="none" stroke-dasharray="18 7 6 7" />
+          <polyline points="1096,104 1158,276" fill="none" stroke-dasharray="18 7 6 7" />
+          <polyline points="104,516 42,344" fill="none" stroke-dasharray="18 7 6 7" />
+          <polyline points="1096,516 1158,344" fill="none" stroke-dasharray="18 7 6 7" />
+        </g>
+
+        <!-- Inner thin technical frame with top & bottom trapezoidal notch bays -->
+        <polyline
+          points="174,36 422,36 458,82 742,82 778,36 1026,36 1094,106 1144,264"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.8"
+        />
+        <polyline
+          points="174,584 422,584 468,528 732,528 778,584 1026,584 1094,514 1144,356"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.8"
+        />
+        <polyline
+          points="56,264 106,106 174,36"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.8"
+        />
+        <polyline
+          points="56,356 106,514 174,584"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.8"
+        />
+
+        <!-- Horizontal dashed accent segments flanking top & bottom bays -->
+        <g stroke="#ffffff" stroke-width="2" stroke-linecap="square" opacity="0.72">
+          <line x1="186" y1="54" x2="392" y2="54" stroke-dasharray="36 10 12 10" />
+          <line x1="808" y1="54" x2="1014" y2="54" stroke-dasharray="12 10 36 10" />
+          <line x1="186" y1="566" x2="392" y2="566" stroke-dasharray="36 10 12 10" />
+          <line x1="808" y1="566" x2="1014" y2="566" stroke-dasharray="12 10 36 10" />
+        </g>
+
+        <!-- Fine corner brackets framing the text stage -->
+        <g stroke="#ffffff" stroke-width="1.6" opacity="0.5">
+          <polyline points="168,142 146,164 146,210" fill="none" />
+          <polyline points="1032,142 1054,164 1054,210" fill="none" />
+          <polyline points="168,478 146,456 146,410" fill="none" />
+          <polyline points="1032,478 1054,456 1054,410" fill="none" />
+        </g>
+
+        <!-- Subtle horizontal glowing base bars beneath top & above bottom bays -->
+        <line x1="484" y1="90" x2="716" y2="90" stroke="#ffffff" stroke-width="1.4" opacity="0.55" />
+        <line x1="484" y1="520" x2="716" y2="520" stroke="#ffffff" stroke-width="1.4" opacity="0.55" />
+      </svg>
+
+      <!-- Top emblem bay -->
+      <div class="hud-emblem" aria-hidden="true">
+        <svg class="hud-emblem-icon" viewBox="0 0 88 52" fill="none">
+          <path d="M10 6H78L68 18H22L10 6Z" fill="#ffffff" />
+          <path d="M22 22H72L62 32H14L22 22Z" fill="#ffffff" opacity="0.92" />
+          <path d="M14 36H78L68 47H24L14 36Z" fill="#ffffff" opacity="0.86" />
+        </svg>
+        <span class="hud-emblem-label">ANONIM</span>
+      </div>
+
+      <!-- Left triple inward-pointing chevrons -->
+      <svg class="hud-chevrons hud-chevrons--left" viewBox="0 0 66 26" fill="none" aria-hidden="true">
+        <polygon points="2,2 20,13 2,24" fill="#ffffff" opacity="0.34" />
+        <polygon points="24,2 42,13 24,24" fill="#ffffff" opacity="0.64" />
+        <polygon points="46,2 64,13 46,24" fill="#ffffff" opacity="0.95" />
+      </svg>
+
+      <!-- Right triple inward-pointing chevrons -->
+      <svg class="hud-chevrons hud-chevrons--right" viewBox="0 0 66 26" fill="none" aria-hidden="true">
+        <polygon points="20,2 2,13 20,24" fill="#ffffff" opacity="0.95" />
+        <polygon points="42,2 24,13 42,24" fill="#ffffff" opacity="0.64" />
+        <polygon points="64,2 46,13 64,24" fill="#ffffff" opacity="0.34" />
+      </svg>
+
+      <!-- Main dynamic message & author -->
+      <div class="hud-content" id="hud-content">
+        <h1 id="display-message">MEMUAT...</h1>
+        <p id="display-author">- -</p>
+      </div>
+
+      <!-- Bottom notch badge -->
+      <div class="hud-footer-badge" aria-hidden="true">
+        <span>ANONIM</span>
+        <span>LIVE WALL</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet idle-hiding corner controls -->
+  <nav class="hud-nav" id="hud-nav" aria-label="Navigasi cepat">
+    <a class="hud-nav-link" href="./add/">+ Add</a>
+    <a class="hud-nav-link" href="./admin/">Admin</a>
+    <button class="hud-nav-btn" type="button" id="fullscreen-btn" title="Layar Penuh">⛶ Fullscreen</button>
+  </nav>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+</html>

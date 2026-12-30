@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="app-base" content="..">
+  <title>Tambah Pesan — ANONIM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="stage-bg page-sub">
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell app-shell--narrow">
+    <header class="top-bar">
+      <a class="brand-group" href="../">
+        <svg class="brand-icon" viewBox="0 0 88 52" fill="none" aria-hidden="true">
+          <path d="M10 6H78L68 18H22L10 6Z" fill="#ffffff" />
+          <path d="M22 22H72L62 32H14L22 22Z" fill="#ffffff" opacity="0.92" />
+          <path d="M14 36H78L68 47H24L14 36Z" fill="#ffffff" opacity="0.86" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">ANONIM</span>
+          <span class="brand-subtitle">Kirim Kata-kata</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Navigasi utama">
+        <a class="nav-pill" href="../">Layar Utama /</a>
+        <a class="nav-pill is-active" href="./" aria-current="page">Tambah /add</a>
+        <a class="nav-pill" href="../admin/">Admin /admin</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hud-panel">
+        <h1 class="panel-heading">Tambah Kata-kata</h1>
+        <p class="panel-desc">Pesan terbaru yang disimpan akan langsung tampil di posisi paling atas pada layar utama.</p>
+
+        <form class="form-stack" id="add-form" novalidate>
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="name">Nama Sebutan</label>
+              <span class="char-counter" id="name-counter">0 / 80</span>
+            </div>
+            <input
+              class="hud-input"
+              type="text"
+              id="name"
+              name="name"
+              maxlength="80"
+              placeholder="Contoh: Agus, Ayu"
+              required
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="message">Kata-kata</label>
+              <span class="char-counter" id="message-counter">0 / 500</span>
+            </div>
+            <textarea
+              class="hud-textarea"
+              id="message"
+              name="message"
+              rows="5"
+              maxlength="500"
+              placeholder="Tulis kata-kata yang ingin ditampilkan..."
+              required
+            ></textarea>
+          </div>
+
+          <button class="btn-primary" type="submit" id="save-btn">Save</button>
+        </form>
+
+        <div class="toast-banner" id="status-toast" role="status" aria-live="polite" hidden>
+          <span id="toast-text"></span>
+          <a class="toast-link" id="toast-link" href="../" hidden>Lihat di Layar</a>
+        </div>
+
+        <section class="preview-card" aria-label="Pratinjau tampilan layar">
+          <span class="preview-label">Pratinjau Layar</span>
+          <p class="preview-message" id="preview-message">KATA-KATA ANDA AKAN TAMPIL DI SINI</p>
+          <p class="preview-author" id="preview-author">- Nama -</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/add.js"></script>
+</body>
+</html>

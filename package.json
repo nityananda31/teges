@@ -1,0 +1,9 @@
+{
+  "name": "anonim-web",
+  "version": "1.0.0",
+  "description": "Website pesan anonim LED stage HUD dengan penyimpanan data.json",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
